@@ -21,16 +21,6 @@ Right now I’m practicing low-level design in Java. My latest project is a docu
 | 🚗 [Driver Safety](https://github.com/akhil-nuthalapati/driver-safety) | Classify driver behavior with a convolutional network in PyTorch. |
 | 🖥️ [Terminal UI](https://github.com/akhil-nuthalapati/terminal_ui) | Customize the startup banner in Bash or Zsh. |
 
-### The village garden
-
-Sunflowers track my contribution streak. Apples count my public projects.
-
-![A growing sunflower field and apple tree](garden.gif)
-
-### The grain run
-
-One grain per contribution. The hen visits each active day and collects its whole count in one peck.
-
 ![A hen hopping through my GitHub calendar](hen.gif)
 
 ### Contribution village
