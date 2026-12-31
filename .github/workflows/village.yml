@@ -1,0 +1,45 @@
+name: Refresh the village
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: village-daily
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow==11.3.0
+          npm ci --ignore-scripts
+          npx --no-install playwright install --with-deps chromium
+      - name: Refresh public activity and render the village
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python daily.py
+      - name: Commit changed assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html README.md days.json stats.json Village.html hen.gif garden.gif fishing.gif village.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh village activity"
+            git push origin HEAD
+          fi
+
+

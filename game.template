@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Village · Akhil Nuthalapati</title>
+<style>
+*{box-sizing:border-box}body{--ink:#223e32;--paper:#fff7db;background:#f5edcf;color:var(--ink);font:16px/1.5 system-ui;margin:0;background-image:radial-gradient(#c3b98988 1px,transparent 1px);background-size:8px 8px}
+main{width:min(1190px,96vw);margin:auto;padding:16px 0 28px}h1,h2,h3,b,button,select,small,summary,.mono{font-family:Consolas,'Courier New',monospace;font-weight:bold}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.3vw,41px);line-height:1.04;letter-spacing:-2px}h2{font-size:25px;letter-spacing:-1px}h3{font-size:18px}p{margin:9px 0}small{font-size:13px;letter-spacing:.5px}a{color:#115f4c;text-underline-offset:3px;font-weight:650}
+button,select{border:2px solid #254632;box-shadow:0 3px #264431;border-radius:7px;background:#fff9df;color:var(--ink);padding:8px 12px;cursor:pointer;font-size:15px;transition:transform .1s;touch-action:manipulation}
+button:hover,select:hover{background:#ffdb74}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #f49340;outline-offset:3px}
+header,.flex,nav,footer,.title,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.title,.pair{justify-content:space-between}header{padding:0 0 13px}#face{width:68px;height:56px;image-rendering:pixelated}
+nav{gap:9px}.cta,button.on{background:#ffca51}.field{position:relative;border:4px solid #244031;border-radius:12px;box-shadow:0 5px #1d3829;overflow:hidden;background:#69b3db}#map{display:block;width:100%;image-rendering:pixelated;aspect-ratio:720 / 412;cursor:crosshair;touch-action:manipulation}
+.rail{padding:9px 14px 11px;background:#203d32;color:var(--paper);min-height:51px;display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.rail button{border:1px solid #1f372c;padding:6px 10px;font-size:14px}.track{height:13px;border:2px solid #163029;background:#142d24;border-radius:3px;width:105px;overflow:hidden}.track i{display:block;background:#ffd254;height:100%;border-top:2px solid #fff1a3}
+footer{margin:15px 2px 0;gap:12px;font-size:14px}kbd{padding:2px 5px;border:1px solid #967e50;border-bottom-width:2px;background:#fff7da;border-radius:4px}
+dialog{border:3px solid #214632;padding:0;color:var(--ink);width:min(650px,94vw);max-height:91dvh;border-radius:14px;background:#fff9e6;box-shadow:0 8px #153428}dialog::backdrop{background:#102f2dc4}
+.title{position:sticky;top:0;z-index:2;padding:12px 18px;background:#ffe5a4;border-bottom:2px solid #334632;flex-wrap:nowrap}.title button{padding:3px 10px;font-size:22px}
+#pane{padding:17px 20px 23px}#pane img,#pane canvas{display:block;width:100%;image-rendering:pixelated;border-radius:8px;margin:9px 0}#pane button{margin:4px 4px 6px 0}#pane .box{border:1px solid #b5c399;background:#f0f2cf;border-radius:8px;padding:12px;margin:12px 0}#pane .box p:last-child{margin-bottom:0}summary{cursor:pointer;padding:8px 0}details{border-bottom:1px dashed #8a9e74;margin-bottom:8px}.shelf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.shelf a{padding:8px;background:#f5edc9;border-radius:6px;overflow-wrap:anywhere;font-size:14px}.game{height:auto;touch-action:none;cursor:pointer}
+#pane iframe{border:0;width:100%;height:63vh;border-radius:8px}#panel.wide{width:min(1100px,96vw)}
+#pad{display:none}#toast{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#fff6d6;border:2px solid #234938;padding:5px 12px;border-radius:7px;pointer-events:none;max-width:92%;width:max-content}
+@media(max-width:760px){header{gap:8px}#face{width:49px;height:41px}header nav{width:100%;gap:5px}nav button,nav select{font-size:12px;padding:6px}nav button{flex:auto}footer{font-size:12px}.rail{padding:7px;font-size:12px}.rail button{font-size:12px;padding:6px}#pad{display:flex;gap:5px;margin:14px auto 0;justify-content:center}#pad button{touch-action:none;font-size:20px;user-select:none}#help{display:none}.track{width:75px}#pane{padding:12px}.title{padding:10px}h2{font-size:21px}.field{border-width:3px}.shelf{grid-template-columns:1fr}#map{aspect-ratio:1.24}#toast{font-size:12px}}
+@media print{main,.title button,#pane button,dialog canvas,dialog img{display:none!important}dialog{position:static;box-shadow:none!important;border:0;max-height:none;width:100%}dialog::backdrop{background:white}}
+</style>
+<main><header><div class="flex"><canvas id="face" width="44" height="36"></canvas><div><h1>Dev Village</h1><small>AKHIL NUTHALAPATI</small></div></div>
+<nav><button data-go="guide">Map</button><button data-go="day" id="clock">Day</button><select aria-label="Season" id="season"><option value="-1">Season · Auto</option><option value="0">Spring</option><option value="1">Summer</option><option value="2">Autumn</option><option value="3">Winter</option></select><button data-go="show">Previews</button><button data-go="card" class="cta">Player card</button></nav></header>
+<section class="field"><canvas id="map" tabindex="0" width="720" height="412" aria-label="Dev Village. Tap a building, or move with arrow keys and press E. Map lists every place."></canvas><b hidden id="toast"></b>
+<div class="rail"><div class="flex"><b id="level"></b><div class="track"><i></i></div><b id="xp"></b></div><b id="hint">Explore the village</b><div><button data-go="route">River ride</button> <button data-go="city" class="cta">3D town</button></div></div></section>
+<div id="pad"><button data-key="a">←</button><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="d">→</button><button class="cta" data-go="enter">Visit</button></div>
+<footer><span id="help"><kbd>WASD</kbd> or arrows to walk　<kbd>E</kbd> visit　<kbd>Esc</kbd> back</span><span>Tap a place to walk there · <b id="seen">0/8</b> explored</span><a href="https://github.com/akhil-nuthalapati" target="_blank" rel="noopener">GitHub ↗</a></footer></main>
+<dialog id="panel"><div class="title"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="pane"></div></dialog>
+<script>
+const S=__DATA__, ART=__GIFS__, town=__TOWN__;
+__CODE__
+</script></html>

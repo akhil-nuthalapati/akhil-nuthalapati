@@ -1,0 +1,7 @@
+#village { background:#80d4e1; overflow:hidden; border-radius:12px; }
+#village canvas {display:block; width:100%; aspect-ratio:96/55; touch-action:none; cursor:grab;}
+#village canvas:active {cursor:grabbing}
+.tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 15px;background:#204433;color:#fffbe8}
+.tools output{font:600 14px/1.4 system-ui}
+button{border:1px solid #aec7a3; background:#fffbe8; color:#224333; border-radius:7px; padding:8px 12px;font:bold 14px system-ui;cursor:pointer}
+button:hover{background:#ffdf86}
